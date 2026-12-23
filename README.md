@@ -2,6 +2,8 @@
 
 Homebrew tap for the Envato port of the [IAMy by 99designs](https://github.com/99designs/iamy) too.
 
+Maintained by the Internal Platform team. For help, ask in #gpet-helpline on Slack.
+
 ## How do I install these formulae?
 
 `brew install envato/envato-iamy/<formula>`
