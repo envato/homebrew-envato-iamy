@@ -1,9 +1,9 @@
 class Iamy < Formula
   desc "Envato fork of 99Designs IAMy IAM Object and S3 Bucket Policy Management tool"
   homepage "https://github.com/envato/iamy"
-  url "https://github.com/envato/iamy/archive/refs/tags/v5.1.0.tar.gz"
-  version "5.1.0+envato"
-  sha256 "5a1c29f2e0d6568e46fcf12affb8df4fd42cde599cb45571106ca489b186615c"
+  url "https://github.com/envato/iamy/archive/refs/tags/v5.2.0.tar.gz"
+  version "5.2.0+envato"
+  sha256 "e83588c26964270482162810d3869171326f98a1e5ac852a44296a0d2eb82a92"
   license "MIT"
 
   bottle do
