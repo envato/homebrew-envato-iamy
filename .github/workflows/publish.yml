@@ -1,13 +1,34 @@
 name: brew pr-pull
 on:
-  pull_request_target:
-    types:
-      - labeled
+  # GitHub blocks pull_request_target on public repos by default, so publishing is started by hand.
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Number of the reviewed PR to publish
+        required: true
+        type: number
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
 jobs:
   pr-pull:
-    if: contains(github.event.pull_request.labels.*.name, 'pr-pull')
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PULL_REQUEST: ${{ inputs.pull_request }}
     steps:
+      - name: Check the PR
+        id: pr
+        run: |
+          read -r fork branch < <(gh pr view "$PULL_REQUEST" --repo "$GITHUB_REPOSITORY" --json isCrossRepository,headRefName --jq '"\(.isCrossRepository) \(.headRefName)"')
+          # A fork PR's test run could upload its own bottle.
+          if [ "$fork" != "false" ]; then
+            echo "PR #$PULL_REQUEST comes from a fork. Only PRs from this repo can be published." >&2
+            exit 1
+          fi
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@main
 
@@ -17,7 +38,6 @@ jobs:
       - name: Pull bottles
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-          PULL_REQUEST: ${{ github.event.pull_request.number }}
         run: brew pr-pull --debug --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
 
       - name: Push commits
@@ -27,7 +47,6 @@ jobs:
           branch: main
 
       - name: Delete branch
-        if: github.event.pull_request.head.repo.fork == false
         env:
-          BRANCH: ${{ github.event.pull_request.head.ref }}
+          BRANCH: ${{ steps.pr.outputs.branch }}
         run: git push --delete origin "$BRANCH"

@@ -20,8 +20,8 @@ Or `brew tap envato/envato-iamy` and then `brew install <formula>`.
 1. Open a PR with the update, something like:
    `brew bump-formula-pr --url https://github.com/envato/iamy/archive/refs/tags/v<VERSION>.tar.gz --version <VERSION>+envato --no-fork` from the Formula directory should do the trick. It will do commits and pull-requests on your behalf, so maybe try with `-n` first to see what it's going to do.
 2. Ensure the tests pass on the PR
-3. When ready, **don't merge the PR**. Instead, label it with `pr-pull`.
-4. This will trigger the "Publish" workflow, which will automatically merge the updates and close the PR.
+3. When ready, **don't merge the PR**. Instead, go to Actions > "brew pr-pull" > Run workflow, and enter the PR number. Only PRs from this repo can be published, not forks.
+4. The workflow uploads the bottle, pushes the updates to main and closes the PR.
 5. You may wish to add additional build architectures to the Formula:
    1.  Download the bottle for the appropriate releases from the homebrew-envato-iamy repository Releases, E.g. [the 5.1.0+envato bottle](https://github.com/envato/homebrew-envato-iamy/releases/download/iamy-5.1.0%2Benvato/iamy-5.1.0+envato.monterey.bottle.tar.gz)
    2.  Unpack it in a tmp directory,  make sure you remove all of the attributes that apple scribbles on it (ls -l will show an @ next to a file with an attribute) `xattr -r -d <attribute - globs don't work> <directory>` for each attribute you find should do the trick.
